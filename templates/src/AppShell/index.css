@@ -1,0 +1,72 @@
+/* CSS Design System - No Tailwind */
+
+:root {
+  --background: hsl(0, 0%, 98%);
+  --foreground: hsl(240, 10%, 10%);
+
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(240, 10%, 10%);
+
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(240, 10%, 10%);
+
+  --primary: hsl(152, 69%, 41%);
+  --primary-foreground: hsl(0, 0%, 100%);
+
+  --secondary: hsl(240, 5%, 96%);
+  --secondary-foreground: hsl(240, 10%, 10%);
+
+  --muted: hsl(240, 5%, 96%);
+  --muted-foreground: hsl(240, 5%, 45%);
+
+  --accent: hsl(25, 95%, 60%);
+  --accent-foreground: hsl(0, 0%, 100%);
+
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+
+  --border: hsl(240, 6%, 90%);
+  --input: hsl(240, 6%, 90%);
+  --ring: hsl(152, 69%, 41%);
+
+  --radius: 0.5rem;
+
+  /* Sidebar - Dark purple theme */
+  --sidebar-background: hsl(270, 30%, 20%);
+  --sidebar-foreground: hsl(0, 0%, 100%);
+  --sidebar-primary: hsl(270, 40%, 35%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(270, 25%, 28%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(270, 20%, 25%);
+  --sidebar-ring: hsl(152, 69%, 41%);
+  --sidebar-muted: hsl(270, 15%, 60%);
+
+  /* Custom tokens */
+  --success: hsl(152, 69%, 41%);
+  --success-foreground: hsl(0, 0%, 100%);
+  --warning: hsl(38, 92%, 50%);
+  --warning-foreground: hsl(0, 0%, 100%);
+  --info: hsl(199, 89%, 48%);
+  --info-foreground: hsl(0, 0%, 100%);
+
+  /* Table tokens */
+  --table-header: hsl(240, 5%, 96%);
+  --table-row-hover: hsl(240, 5%, 98%);
+  --table-border: hsl(240, 6%, 92%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  line-height: 1.5;
+}

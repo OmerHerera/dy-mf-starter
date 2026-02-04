@@ -1,0 +1,101 @@
+// Colors
+$primary-blue: #6abcf5;
+$text-dark: #1f2933;
+$text-muted: #495057;
+$border-light: #e6e8ec;
+$background-light: #f7f9fc;
+$white: #ffffff;
+$shadow-dark: rgba(17, 24, 39, 0.08);
+$shadow-dark-hover: rgba(17, 24, 39, 0.12);
+
+// Typography
+$font-family: "Helvetica Neue", Arial, sans-serif;
+$title-size: 2.5rem;
+$title-weight: 700;
+$card-title-size: 1.25rem;
+$card-title-weight: 600;
+$card-body-size: 0.98rem;
+
+// Spacing
+$gap-large: 32px;
+$gap-medium: 24px;
+$gap-small: 12px;
+$padding-page: 48px 16px;
+$padding-card: 24px;
+
+// Sizing
+$card-min-width: 260px;
+$card-max-width: 320px;
+$cards-max-width: 960px;
+
+// Border & Shadow
+$border-radius: 12px;
+$border-color: 1px solid $border-light;
+$box-shadow: 0 12px 30px $shadow-dark;
+$box-shadow-hover: 0 16px 36px $shadow-dark-hover;
+
+// Transitions
+$transition-duration: 160ms;
+$transition-easing: ease;
+
+.mock-scss {
+  &__page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $gap-large;
+    padding: $padding-page;
+    background: $background-light;
+    font-family: $font-family;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $title-size;
+    font-weight: $title-weight;
+    color: $primary-blue;
+    text-align: center;
+  }
+
+  &__cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $gap-medium;
+    width: 100%;
+    max-width: $cards-max-width;
+  }
+
+  &__card {
+    flex: 1 1 $card-min-width;
+    max-width: $card-max-width;
+    background: $white;
+    border: $border-color;
+    border-radius: $border-radius;
+    padding: $padding-card;
+    box-shadow: $box-shadow;
+    transition: transform $transition-duration $transition-easing,
+                box-shadow $transition-duration $transition-easing;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $box-shadow-hover;
+    }
+  }
+
+  &__card-title {
+    margin: 0 0 $gap-small;
+    font-size: $card-title-size;
+    font-weight: $card-title-weight;
+    color: $text-dark;
+  }
+
+  &__card-body {
+    margin: 0;
+    font-size: $card-body-size;
+    line-height: 1.5;
+    color: $text-muted;
+  }
+}

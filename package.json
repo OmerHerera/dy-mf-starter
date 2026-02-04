@@ -1,0 +1,35 @@
+{
+  "name": "dy-mf-starter",
+  "version": "1.0.0",
+  "description": "A scaffolding tool for creating micro-frontend projects.",
+  "bin": {
+    "dy-mf-starter": "./src/starter.js"
+  },
+  "type": "module",
+  "files": [
+    "src",
+    "templates"
+  ],
+  "scripts": {
+    "start": "node src/starter.js",
+    "start:dry": "node src/starter.js --dry-run",
+    "start:quick": "node src/starter.js --skip-install --skip-dev",
+    "start:no-install": "node src/starter.js --skip-install",
+    "start:no-dev": "node src/starter.js --skip-dev",
+    "help": "node src/starter.js --help"
+  },
+  "keywords": [
+    "scaffold",
+    "template",
+    "vite",
+    "react",
+    "typescript"
+  ],
+  "author": "DY",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "readline-sync": "^1.4.10"
+  },
+  "devDependencies": {}
+}
