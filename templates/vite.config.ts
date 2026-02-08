@@ -15,10 +15,10 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     federation({
-      name: "projectName",
+      name: "{{projectName}}",
       filename: "remoteEntry.js",
       exposes: {
-        "./IndexPage": "@/projectName/pages/Index.tsx",
+        "./IndexPage": "@/{{projectName}}/pages/Index.tsx",
       },
       shared: {
         react: { singleton: true },

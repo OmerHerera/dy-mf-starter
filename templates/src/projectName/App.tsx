@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./../projectName/pages/Index";
-import NotFound from "./../projectName/pages/NotFound";
+import Index from "./../{{projectName}}/pages/Index";
+import NotFound from "./../{{projectName}}/pages/NotFound";
 
 const queryClient = new QueryClient();
 

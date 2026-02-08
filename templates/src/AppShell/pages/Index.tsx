@@ -5,7 +5,7 @@ import {
   safeLazyLoad,
   DefaultRemoteFallback,
 } from "@/AppShell//utils/safeLazyLoad";
-import PageIndex from "./../../projectName/pages/Index";
+import PageIndex from "./../../{{projectName}}/pages/Index";
 
 // Best Practice: Prepare data at the page level and pass down to components
 const Index = () => {

@@ -1,7 +1,7 @@
-import MockComponentCSS from "@/projectName/components/MockComponentCSS/MockComponentCSS";
-import MockComponentStyled from "@/projectName/components/MockComponentStyled/MockComponentStyled";
-import MockComponentSCSS from "@/projectName/components/MockComponentSCSS/MockComponentSCSS";
-import MockComponentTailwind from "@/projectName/components/MockComponentTailwind/MockComponentTailwind";
+import MockComponentCSS from "@/{{projectName}}/components/MockComponentCSS/MockComponentCSS";
+import MockComponentStyled from "@/{{projectName}}/components/MockComponentStyled/MockComponentStyled";
+import MockComponentSCSS from "@/{{projectName}}/components/MockComponentSCSS/MockComponentSCSS";
+import MockComponentTailwind from "@/{{projectName}}/components/MockComponentTailwind/MockComponentTailwind";
 
 const Index = () => {
   return (
