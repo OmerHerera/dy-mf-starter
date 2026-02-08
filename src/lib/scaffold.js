@@ -19,7 +19,15 @@ import {
  * @param {string} currentFileUrl - import.meta.url for resolving paths
  */
 export function scaffoldProject(options, currentFileUrl) {
-  const { projectName, dryRun, runInstall, runDevServer, stylingTool, appType } = options;
+  console.log(chalk.green(`Starting scaffoldProject function...`));
+  const {
+    projectName,
+    dryRun,
+    runInstall,
+    runDevServer,
+    stylingTool,
+    appType,
+  } = options;
 
   const sourceDir = getTemplatesDir(currentFileUrl);
   const destinationDir = path.resolve(process.cwd(), projectName);
@@ -36,24 +44,43 @@ export function scaffoldProject(options, currentFileUrl) {
 
   console.log(chalk.cyan(`\n✏️ Scaffolding project: ${projectName}\n`));
 
+  console.log(
+    chalk.cyan(
+      `Invoking copyDirectory with source: ${sourceDir}, destination: ${destinationDir}`,
+    ),
+  );
+
+  console.log(
+    chalk.green(
+      `Calling copyDirectory with source: ${sourceDir}, destination: ${destinationDir}`,
+    ),
+  );
+
   copyDirectory(sourceDir, destinationDir, projectName, dryRun, stylingTool);
 
   if (!dryRun) {
     ensurePackageJson(destinationDir, sourceDir);
     addStylingDependencies(destinationDir, stylingTool);
-    
+
     // Build replacements including styling-specific placeholders
-    const mainScript = typeof APP_TYPE_SCRIPTS[appType] === "function" 
-      ? APP_TYPE_SCRIPTS[appType](projectName) 
-      : APP_TYPE_SCRIPTS[appType];
-    
-    const replacements = { 
+    const mainScript =
+      typeof APP_TYPE_SCRIPTS[appType] === "function"
+        ? APP_TYPE_SCRIPTS[appType](projectName)
+        : APP_TYPE_SCRIPTS[appType];
+
+    const replacements = {
       projectName,
       componentImport: COMPONENT_IMPORTS[stylingTool](projectName),
       componentUsage: COMPONENT_USAGE[stylingTool],
       mainScript,
       stylingTool,
     };
+    console.log(chalk.blue(`Replacements object:`, replacements));
+    if (destinationDir.endsWith("MockComponentCSS.tsx")) {
+      console.log(
+        chalk.yellow(`Replacing placeholders in MockComponentCSS.tsx`),
+      );
+    }
     replacePlaceholders(destinationDir, replacements, dryRun);
 
     if (runInstall) {

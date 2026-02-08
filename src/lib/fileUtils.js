@@ -60,9 +60,8 @@ const ALL_MOCK_COMPONENTS = Object.values(STYLING_TO_COMPONENT);
 
 /** Main script tag based on app type */
 export const APP_TYPE_SCRIPTS = {
-  "MFE with Shell (integrated into host application)": 
-    `<script type="module" src="./src/AppShell/main.tsx"></script>`,
-  "MFE Standalone (runs independently)": (projectName) => 
+  "MFE with Shell (integrated into host application)": `<script type="module" src="./src/AppShell/main.tsx"></script>`,
+  "MFE Standalone (runs independently)": (projectName) =>
     `<script type="module" src="./src/${projectName}/main.tsx"></script>`,
 };
 
@@ -81,6 +80,12 @@ export function copyDirectory(
   dryRun = false,
   stylingTool = null,
 ) {
+  console.log(chalk.cyan(`Traversing directory: ${source}`));
+  console.log(
+    chalk.green(
+      `Starting copyDirectory with source: ${source}, destination: ${destination}`,
+    ),
+  );
   if (!dryRun) {
     if (!fs.existsSync(destination)) {
       fs.mkdirSync(destination, { recursive: true });
@@ -94,9 +99,15 @@ export function copyDirectory(
 
   for (const entry of entries) {
     const sourcePath = path.join(source, entry.name);
-    // Rename "projectName" folder to the actual project name
+    // Preserve original folder structure
     const destName = entry.name === "projectName" ? projectName : entry.name;
     const destinationPath = path.join(destination, destName);
+
+    console.log(
+      chalk.cyan(
+        `Preparing to copy: ${sourcePath} -> ${destinationPath} (Renaming 'projectName' if applicable)`,
+      ),
+    );
 
     // Skip copying node_modules
     if (entry.name === "node_modules") {
@@ -127,16 +138,38 @@ export function copyDirectory(
           `Skipping ${entry.name} (not selected styling): ${sourcePath}`,
         ),
       );
+      console.log(
+        chalk.yellow(
+          `Checking mock component folder: ${entry.name} (Selected: ${selectedComponent})`,
+        ),
+      );
       continue;
     }
 
-    if (entry.isDirectory()) {
-      copyDirectory(
-        sourcePath,
-        destinationPath,
-        projectName,
-        dryRun,
-        stylingTool,
+    // Added logic to handle Index.tsx specifically
+    if (entry.name === "Index.tsx" && stylingTool) {
+      console.log(
+        chalk.yellow(`Modifying Index.tsx for styling tool: ${stylingTool}`),
+      );
+      const content = fs.readFileSync(sourcePath, "utf-8");
+      const modifiedContent =
+        COMPONENT_IMPORTS[stylingTool](projectName) +
+        "\n\n" +
+        `const Index = () => {
+  return (
+    <>
+      {/* Example: ${stylingTool} approach */}
+      ${COMPONENT_USAGE[stylingTool]}
+    </>
+  );
+};
+
+export default Index;`;
+      fs.writeFileSync(destinationPath, modifiedContent);
+      console.log(
+        chalk.green(
+          `➡️ Modified and copied Index.tsx: ${sourcePath} -> ${destinationPath}`,
+        ),
       );
     } else {
       if (dryRun) {
@@ -146,10 +179,21 @@ export function copyDirectory(
           ),
         );
       } else {
-        fs.copyFileSync(sourcePath, destinationPath);
-        console.log(
-          chalk.green(`➡️ Copied file: ${sourcePath} -> ${destinationPath}`),
-        );
+        if (entry.isDirectory()) {
+          copyDirectory(
+            sourcePath,
+            destinationPath,
+            projectName,
+            dryRun,
+            stylingTool,
+          );
+        } else {
+          // Copy files
+          fs.copyFileSync(sourcePath, destinationPath);
+          console.log(
+            chalk.green(`➡️ Copied file: ${sourcePath} -> ${destinationPath}`),
+          );
+        }
       }
     }
   }
@@ -169,6 +213,8 @@ export function replacePlaceholders(directory, replacements, dryRun = false) {
     return;
   }
 
+  console.log(chalk.blue(`Replacements object:`, replacements)); // Log replacements object
+  console.log(chalk.blue(`Traversing directory: ${directory}`));
   const entries = fs.readdirSync(directory, { withFileTypes: true });
 
   for (const entry of entries) {
@@ -178,10 +224,26 @@ export function replacePlaceholders(directory, replacements, dryRun = false) {
       replacePlaceholders(entryPath, replacements, dryRun);
     } else {
       let content = fs.readFileSync(entryPath, "utf-8");
+      console.log(chalk.yellow(`Processing file: ${entryPath}`));
+      console.log(
+        chalk.gray(`Content before replacement in ${entryPath}:
+${content}`),
+      );
       for (const [placeholder, value] of Object.entries(replacements)) {
         const regex = new RegExp(`{{${placeholder}}}`, "g");
+        if (regex.test(content)) {
+          console.log(
+            chalk.green(
+              `Replacing placeholder {{${placeholder}}} with value: ${value}`,
+            ),
+          );
+        }
         content = content.replace(regex, value);
       }
+      console.log(
+        chalk.gray(`Content after replacement in ${entryPath}:
+${content}`),
+      );
       fs.writeFileSync(entryPath, content);
       console.log(chalk.blue(`🔄 Replaced placeholders in: ${entryPath}`));
     }
