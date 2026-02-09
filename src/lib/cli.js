@@ -11,6 +11,7 @@ export function parseArgs(args) {
     projectName: null,
     skipInstall: false,
     skipDevServer: false,
+    verbose: false,
   };
 
   for (const arg of args) {
@@ -20,6 +21,8 @@ export function parseArgs(args) {
       options.skipInstall = true;
     } else if (arg === "--skip-dev") {
       options.skipDevServer = true;
+    } else if (arg === "--verbose" || arg === "-v") {
+      options.verbose = true;
     } else if (arg === "--help" || arg === "-h") {
       printHelp();
       process.exit(0);
@@ -41,5 +44,6 @@ export function printHelp() {
   console.log("  --dry-run, -d     Show what would be done without executing");
   console.log("  --skip-install    Skip npm install step");
   console.log("  --skip-dev        Skip starting the dev server");
+  console.log("  --verbose, -v     Show detailed logging");
   console.log("  --help, -h        Show this help message\n");
 }

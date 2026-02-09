@@ -74,6 +74,7 @@ export const APP_TYPE_SCRIPTS = {
  * @param {string} projectName - Project name for folder renaming
  * @param {boolean} dryRun - Whether to perform a dry run
  * @param {string} stylingTool - Selected styling tool option
+ * @param {boolean} verbose - Whether to show verbose logging
  */
 export function copyDirectory(
   source,
@@ -81,6 +82,7 @@ export function copyDirectory(
   projectName,
   dryRun = false,
   stylingTool = null,
+  verbose = false,
 ) {
   if (!dryRun) {
     if (!fs.existsSync(destination)) {
@@ -101,7 +103,9 @@ export function copyDirectory(
 
     // Skip copying node_modules
     if (entry.name === "node_modules") {
-      console.log(chalk.yellow(`Skipping node_modules: ${sourcePath}`));
+      if (verbose) {
+        console.log(chalk.yellow(`Skipping node_modules: ${sourcePath}`));
+      }
       continue;
     }
 
@@ -110,11 +114,13 @@ export function copyDirectory(
       TAILWIND_CONFIG_FILES.includes(entry.name) &&
       stylingTool !== "Tailwind CSS"
     ) {
-      console.log(
-        chalk.yellow(
-          `Skipping ${entry.name} (Tailwind not selected): ${sourcePath}`,
-        ),
-      );
+      if (verbose) {
+        console.log(
+          chalk.yellow(
+            `Skipping ${entry.name} (Tailwind not selected): ${sourcePath}`,
+          ),
+        );
+      }
       continue;
     }
 
@@ -123,16 +129,18 @@ export function copyDirectory(
       ALL_MOCK_COMPONENTS.includes(entry.name) &&
       entry.name !== selectedComponent
     ) {
-      console.log(
-        chalk.yellow(
-          `Skipping ${entry.name} (not selected styling): ${sourcePath}`,
-        ),
-      );
-      console.log(
-        chalk.yellow(
-          `Checking mock component folder: ${entry.name} (Selected: ${selectedComponent})`,
-        ),
-      );
+      if (verbose) {
+        console.log(
+          chalk.yellow(
+            `Skipping ${entry.name} (not selected styling): ${sourcePath}`,
+          ),
+        );
+        console.log(
+          chalk.yellow(
+            `Checking mock component folder: ${entry.name} (Selected: ${selectedComponent})`,
+          ),
+        );
+      }
       continue;
     }
 
@@ -148,17 +156,20 @@ export function copyDirectory(
           projectName,
           dryRun,
           stylingTool,
+          verbose,
         );
       } else {
         // Copy files, stripping .template extension if present
         let finalDestinationPath = destinationPath;
         if (entry.name.endsWith(".template")) {
           finalDestinationPath = destinationPath.replace(/\.template$/, "");
-          console.log(
-            chalk.cyan(
-              `Processing template: ${entry.name} -> ${path.basename(finalDestinationPath)}`,
-            ),
-          );
+          if (verbose) {
+            console.log(
+              chalk.cyan(
+                `Processing template: ${entry.name} -> ${path.basename(finalDestinationPath)}`,
+              ),
+            );
+          }
         }
         fs.copyFileSync(sourcePath, finalDestinationPath);
       }
@@ -171,8 +182,9 @@ export function copyDirectory(
  * @param {string} directory - Directory path
  * @param {object} replacements - Key-value pairs for replacements
  * @param {boolean} dryRun - Whether to perform a dry run
+ * @param {boolean} verbose - Whether to show verbose logging
  */
-export function replacePlaceholders(directory, replacements, dryRun = false) {
+export function replacePlaceholders(directory, replacements, dryRun = false, verbose = false) {
   if (dryRun) {
     console.log(
       chalk.gray(`[DRY RUN] Would replace placeholders in: ${directory}`),
@@ -186,7 +198,7 @@ export function replacePlaceholders(directory, replacements, dryRun = false) {
     const entryPath = path.join(directory, entry.name);
 
     if (entry.isDirectory()) {
-      replacePlaceholders(entryPath, replacements, dryRun);
+      replacePlaceholders(entryPath, replacements, dryRun, verbose);
     } else {
       let content = fs.readFileSync(entryPath, "utf-8");
       for (const [placeholder, value] of Object.entries(replacements)) {

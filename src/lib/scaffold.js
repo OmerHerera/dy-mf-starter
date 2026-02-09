@@ -19,7 +19,6 @@ import {
  * @param {string} currentFileUrl - import.meta.url for resolving paths
  */
 export function scaffoldProject(options, currentFileUrl) {
-  console.log(chalk.green(`Starting scaffoldProject function...`));
   const {
     projectName,
     dryRun,
@@ -27,7 +26,12 @@ export function scaffoldProject(options, currentFileUrl) {
     runDevServer,
     stylingTool,
     appType,
+    verbose,
   } = options;
+
+  if (verbose) {
+    console.log(chalk.green(`Starting scaffoldProject function...`));
+  }
 
   const sourceDir = getTemplatesDir(currentFileUrl);
   const destinationDir = path.resolve(process.cwd(), projectName);
@@ -44,7 +48,7 @@ export function scaffoldProject(options, currentFileUrl) {
 
   console.log(chalk.cyan(`\n✏️ Scaffolding project: ${projectName}\n`));
 
-  copyDirectory(sourceDir, destinationDir, projectName, dryRun, stylingTool);
+  copyDirectory(sourceDir, destinationDir, projectName, dryRun, stylingTool, verbose);
 
   if (!dryRun) {
     ensurePackageJson(destinationDir, sourceDir);
@@ -63,13 +67,15 @@ export function scaffoldProject(options, currentFileUrl) {
       mainScript,
       stylingTool,
     };
-    console.log(chalk.blue(`Replacements object:`, replacements));
-    if (destinationDir.endsWith("MockComponentCSS.tsx")) {
-      console.log(
-        chalk.yellow(`Replacing placeholders in MockComponentCSS.tsx`),
-      );
+    if (verbose) {
+      console.log(chalk.blue(`Replacements object:`, replacements));
+      if (destinationDir.endsWith("MockComponentCSS.tsx")) {
+        console.log(
+          chalk.yellow(`Replacing placeholders in MockComponentCSS.tsx`),
+        );
+      }
     }
-    replacePlaceholders(destinationDir, replacements, dryRun);
+    replacePlaceholders(destinationDir, replacements, dryRun, verbose);
 
     if (runInstall) {
       runNpmInstall(destinationDir);
