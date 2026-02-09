@@ -1,0 +1,11 @@
+{{componentImport}}
+
+const Index = () => {
+  return (
+    <>
+      {{componentUsage}}
+    </>
+  );
+};
+
+export default Index;

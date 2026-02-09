@@ -1,11 +1,11 @@
-import MockComponentCSS from "@/{{projectName}}/components/MockComponentCSS/MockComponentCSS";
+{{componentImport}}
 import { AppLayout } from "@/AppShell/components/layout/AppLayout";
 
 const Index = () => {
   return (
     <>
       <AppLayout>
-        <MockComponentCSS />
+        {{componentUsage}}
       </AppLayout>
     </>
   );

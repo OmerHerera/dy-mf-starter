@@ -82,12 +82,6 @@ export function copyDirectory(
   dryRun = false,
   stylingTool = null,
 ) {
-  console.log(chalk.cyan(`Traversing directory: ${source}`));
-  console.log(
-    chalk.green(
-      `Starting copyDirectory with source: ${source}, destination: ${destination}`,
-    ),
-  );
   if (!dryRun) {
     if (!fs.existsSync(destination)) {
       fs.mkdirSync(destination, { recursive: true });
@@ -104,12 +98,6 @@ export function copyDirectory(
     // Preserve original folder structure
     const destName = entry.name === "projectName" ? projectName : entry.name;
     const destinationPath = path.join(destination, destName);
-
-    console.log(
-      chalk.cyan(
-        `Preparing to copy: ${sourcePath} -> ${destinationPath} (Renaming 'projectName' if applicable)`,
-      ),
-    );
 
     // Skip copying node_modules
     if (entry.name === "node_modules") {
@@ -148,54 +136,31 @@ export function copyDirectory(
       continue;
     }
 
-    // Added logic to handle Index.tsx specifically
-    if (entry.name === "Index.tsx" && stylingTool) {
+    if (dryRun) {
       console.log(
-        chalk.yellow(`Modifying Index.tsx for styling tool: ${stylingTool}`),
-      );
-      const content = fs.readFileSync(sourcePath, "utf-8");
-      const modifiedContent =
-        COMPONENT_IMPORTS[stylingTool](projectName) +
-        "\n\n" +
-        `const Index = () => {
-  return (
-    <>
-      {/* Example: ${stylingTool} approach */}
-      ${COMPONENT_USAGE[stylingTool]}
-    </>
-  );
-};
-
-export default Index;`;
-      fs.writeFileSync(destinationPath, modifiedContent);
-      console.log(
-        chalk.green(
-          `➡️ Modified and copied Index.tsx: ${sourcePath} -> ${destinationPath}`,
-        ),
+        chalk.gray(`[DRY RUN] Would copy: ${sourcePath} -> ${destinationPath}`),
       );
     } else {
-      if (dryRun) {
-        console.log(
-          chalk.gray(
-            `[DRY RUN] Would copy: ${sourcePath} -> ${destinationPath}`,
-          ),
+      if (entry.isDirectory()) {
+        copyDirectory(
+          sourcePath,
+          destinationPath,
+          projectName,
+          dryRun,
+          stylingTool,
         );
       } else {
-        if (entry.isDirectory()) {
-          copyDirectory(
-            sourcePath,
-            destinationPath,
-            projectName,
-            dryRun,
-            stylingTool,
-          );
-        } else {
-          // Copy files
-          fs.copyFileSync(sourcePath, destinationPath);
+        // Copy files, stripping .template extension if present
+        let finalDestinationPath = destinationPath;
+        if (entry.name.endsWith(".template")) {
+          finalDestinationPath = destinationPath.replace(/\.template$/, "");
           console.log(
-            chalk.green(`➡️ Copied file: ${sourcePath} -> ${destinationPath}`),
+            chalk.cyan(
+              `Processing template: ${entry.name} -> ${path.basename(finalDestinationPath)}`,
+            ),
           );
         }
+        fs.copyFileSync(sourcePath, finalDestinationPath);
       }
     }
   }
@@ -215,8 +180,6 @@ export function replacePlaceholders(directory, replacements, dryRun = false) {
     return;
   }
 
-  console.log(chalk.blue(`Replacements object:`, replacements)); // Log replacements object
-  console.log(chalk.blue(`Traversing directory: ${directory}`));
   const entries = fs.readdirSync(directory, { withFileTypes: true });
 
   for (const entry of entries) {
@@ -226,28 +189,11 @@ export function replacePlaceholders(directory, replacements, dryRun = false) {
       replacePlaceholders(entryPath, replacements, dryRun);
     } else {
       let content = fs.readFileSync(entryPath, "utf-8");
-      console.log(chalk.yellow(`Processing file: ${entryPath}`));
-      console.log(
-        chalk.gray(`Content before replacement in ${entryPath}:
-${content}`),
-      );
       for (const [placeholder, value] of Object.entries(replacements)) {
         const regex = new RegExp(`{{${placeholder}}}`, "g");
-        if (regex.test(content)) {
-          console.log(
-            chalk.green(
-              `Replacing placeholder {{${placeholder}}} with value: ${value}`,
-            ),
-          );
-        }
         content = content.replace(regex, value);
       }
-      console.log(
-        chalk.gray(`Content after replacement in ${entryPath}:
-${content}`),
-      );
       fs.writeFileSync(entryPath, content);
-      console.log(chalk.blue(`🔄 Replaced placeholders in: ${entryPath}`));
     }
   }
 }

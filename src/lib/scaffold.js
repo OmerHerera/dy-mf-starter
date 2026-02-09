@@ -44,18 +44,6 @@ export function scaffoldProject(options, currentFileUrl) {
 
   console.log(chalk.cyan(`\n✏️ Scaffolding project: ${projectName}\n`));
 
-  console.log(
-    chalk.cyan(
-      `Invoking copyDirectory with source: ${sourceDir}, destination: ${destinationDir}`,
-    ),
-  );
-
-  console.log(
-    chalk.green(
-      `Calling copyDirectory with source: ${sourceDir}, destination: ${destinationDir}`,
-    ),
-  );
-
   copyDirectory(sourceDir, destinationDir, projectName, dryRun, stylingTool);
 
   if (!dryRun) {
