@@ -61,21 +61,33 @@ STYLING_TO_COMPONENT = {
   "SCSS/SASS": "MockComponentSCSS",
   "styled-components": "MockComponentStyled",
   "Tailwind CSS": "MockComponentTailwind",
-}
+};
 
-// Styling tool → Dependencies to add to package.json
-STYLING_DEPENDENCIES = {
-  "Plain CSS": { dependencies: {}, devDependencies: {} },
-  "SCSS/SASS": { devDependencies: { "sass": "^1.97.3" } },
-  "styled-components": { dependencies: { "styled-components": "^6.3.8" } },
-  "Tailwind CSS": { devDependencies: { "tailwindcss", "postcss", "autoprefixer" } },
-}
+// Styling tool → Dependencies to remove from package.json
+DEPENDENCIES_TO_REMOVE = {
+  "Plain CSS": {
+    dependencies: ["styled-components"],
+    devDependencies: ["postcss", "sass", "tailwindcss"],
+  },
+  "SCSS/SASS": {
+    dependencies: ["styled-components"],
+    devDependencies: ["postcss", "tailwindcss"],
+  },
+  "styled-components": {
+    dependencies: [],
+    devDependencies: ["postcss", "sass", "tailwindcss"],
+  },
+  "Tailwind CSS": {
+    dependencies: ["styled-components"],
+    devDependencies: ["sass"],
+  },
+};
 
 // App type → Entry point script in index.html
 APP_TYPE_SCRIPTS = {
-  "MFE with Shell": "<script src=\"./src/AppShell/main.tsx\">",
-  "MFE Standalone": "<script src=\"./src/{projectName}/main.tsx\">",
-}
+  "MFE with Shell": '<script src="./src/AppShell/main.tsx">',
+  "MFE Standalone": '<script src="./src/{projectName}/main.tsx">',
+};
 ```
 
 ## Scaffolding Flow
@@ -123,9 +135,9 @@ APP_TYPE_SCRIPTS = {
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  5. ADD STYLING DEPENDENCIES (fileUtils.js)                      │
+│  5. REMOVE UNUSED DEPENDENCIES (fileUtils.js)                    │
 │     • Read package.json                                          │
-│     • Inject styling-specific deps based on user choice          │
+│     • Remove styling deps not matching user choice               │
 │     • Write updated package.json                                 │
 └─────────────────────────────────────────────────────────────────┘
                                 │
@@ -291,8 +303,7 @@ federation({
   name: "your-project-name",
   filename: "remoteEntry.js",
   exposes: {
-    "./CampaignsPage":
-      "@/your-project-name/components/campaigns/CampaignsPage.tsx",
+    "./IndexPage": "@/your-project-name/pages/Index.tsx",
   },
   shared: {
     react: { singleton: true },
@@ -309,7 +320,7 @@ Other applications can consume your micro-frontend by pointing to the `remoteEnt
 // In the host application's vite.config.ts
 federation({
   remotes: {
-    "your-project-name": "http://localhost:8080/remoteEntry.js",
+    "your-project-name": "http://localhost:8081/remoteEntry.js",
   },
 });
 ```
@@ -318,7 +329,7 @@ federation({
 
 | Command              | Description                           |
 | -------------------- | ------------------------------------- |
-| `npm run dev`        | Start development server on port 8080 |
+| `npm run dev`        | Start development server on port 8081 |
 | `npm run build`      | Build for production                  |
 | `npm run build:dev`  | Build in development mode             |
 | `npm run preview`    | Preview production build              |
@@ -339,6 +350,7 @@ federation({
 - **TypeScript** ^5.8
 - **React Router DOM** ^6.30
 - **TanStack React Query** ^5.83
+- **Lucide React** ^0.563 (Icon library)
 - **Module Federation** (via `@module-federation/vite`)
 - **Vitest** ^3.2
 - **ESLint** ^9.32
