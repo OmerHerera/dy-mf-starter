@@ -64,7 +64,7 @@ const CardBody = styled.p`
 const MockComponentStyled = () => {
   return (
     <Page>
-      <Title>Welcome to dy-fe Using styled-components</Title>
+      <Title>Welcome to {{projectName}} Using styled-components</Title>
       <Cards>
         <Card>
           <CardTitle>Card One</CardTitle>

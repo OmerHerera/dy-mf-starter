@@ -4,7 +4,7 @@ const MockComponentTailwind = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center gap-8 px-4 py-12 bg-[#f7f9fc] font-[Helvetica_Neue,Arial,sans-serif]">
       <h1 className="m-0 text-[2.5rem] font-bold text-[#6abcf5] text-center">
-        Welcome to dy-fe using Tailwind CSS
+        Welcome to {{projectName}} using Tailwind CSS
       </h1>
       <div className="flex flex-wrap justify-center gap-6 w-full max-w-[960px]">
         <div className="flex-[1_1_260px] max-w-[320px] bg-white border border-[#e6e8ec] rounded-xl p-6 shadow-[0_12px_30px_rgba(17,24,39,0.08)] transition-all duration-[160ms] ease-in-out hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(17,24,39,0.12)]">

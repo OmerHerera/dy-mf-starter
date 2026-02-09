@@ -3,7 +3,7 @@ import "./MockComponentSCSS.scss";
 const MockComponentSCSS = () => {
   return (
     <div className="mock-scss__page">
-      <h1 className="mock-scss__title">Welcome to dy-fe Using Sass/SCSS</h1>
+      <h1 className="mock-scss__title">Welcome to {{projectName}} Using Sass/SCSS</h1>
       <div className="mock-scss__cards">
         <div className="mock-scss__card">
           <h2 className="mock-scss__card-title">Card One</h2>
