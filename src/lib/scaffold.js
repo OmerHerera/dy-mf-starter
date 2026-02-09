@@ -7,7 +7,7 @@ import {
   replacePlaceholders,
   ensurePackageJson,
   getTemplatesDir,
-  addStylingDependencies,
+  cleanupPackageJsonDependencies,
   COMPONENT_IMPORTS,
   COMPONENT_USAGE,
   APP_TYPE_SCRIPTS,
@@ -60,7 +60,7 @@ export function scaffoldProject(options, currentFileUrl) {
 
   if (!dryRun) {
     ensurePackageJson(destinationDir, sourceDir);
-    addStylingDependencies(destinationDir, stylingTool);
+    cleanupPackageJsonDependencies(destinationDir, stylingTool);
 
     // Build replacements including styling-specific placeholders
     const mainScript =

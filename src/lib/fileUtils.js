@@ -34,21 +34,23 @@ export const COMPONENT_USAGE = {
       <MockComponentTailwind />`,
 };
 
-/** Dependencies to add based on styling option */
-export const STYLING_DEPENDENCIES = {
-  "Plain CSS": { dependencies: {}, devDependencies: {} },
-  "SCSS/SASS": { dependencies: {}, devDependencies: { sass: "^1.97.3" } },
+/** Dependencies to REMOVE based on styling option */
+export const DEPENDENCIES_TO_REMOVE = {
+  "Plain CSS": {
+    dependencies: ["styled-components"],
+    devDependencies: ["postcss", "sass", "tailwindcss"],
+  },
+  "SCSS/SASS": {
+    dependencies: ["styled-components"],
+    devDependencies: ["postcss", "tailwindcss"],
+  },
   "styled-components": {
-    dependencies: { "styled-components": "^6.3.8" },
-    devDependencies: {},
+    dependencies: [],
+    devDependencies: ["postcss", "sass", "tailwindcss"],
   },
   "Tailwind CSS": {
-    dependencies: {},
-    devDependencies: {
-      tailwindcss: "^3.4.19",
-      postcss: "^8.5.6",
-      autoprefixer: "^10.4.21",
-    },
+    dependencies: ["styled-components"],
+    devDependencies: ["sass"],
   },
 };
 
@@ -293,11 +295,11 @@ export function getTemplatesDir(currentFileUrl) {
 }
 
 /**
- * Add styling-specific dependencies to package.json
+ * Remove styling-specific dependencies from package.json based on selection
  * @param {string} destinationDir - Destination directory
  * @param {string} stylingTool - Selected styling tool option
  */
-export function addStylingDependencies(destinationDir, stylingTool) {
+export function cleanupPackageJsonDependencies(destinationDir, stylingTool) {
   const packageJsonPath = path.join(destinationDir, "package.json");
 
   if (!fs.existsSync(packageJsonPath)) {
@@ -306,53 +308,40 @@ export function addStylingDependencies(destinationDir, stylingTool) {
   }
 
   const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf-8"));
-  const stylingDeps = STYLING_DEPENDENCIES[stylingTool];
+  const depsToRemove = DEPENDENCIES_TO_REMOVE[stylingTool];
 
-  if (!stylingDeps) {
+  if (!depsToRemove) {
     return;
   }
 
-  // Add dependencies
-  if (Object.keys(stylingDeps.dependencies).length > 0) {
-    packageJson.dependencies = {
-      ...packageJson.dependencies,
-      ...stylingDeps.dependencies,
-    };
-    // Sort dependencies alphabetically
-    packageJson.dependencies = Object.fromEntries(
-      Object.entries(packageJson.dependencies).sort(([a], [b]) =>
-        a.localeCompare(b),
-      ),
-    );
-  }
+  const removedDeps = [];
 
-  // Add devDependencies
-  if (Object.keys(stylingDeps.devDependencies).length > 0) {
-    packageJson.devDependencies = {
-      ...packageJson.devDependencies,
-      ...stylingDeps.devDependencies,
-    };
-    // Sort devDependencies alphabetically
-    packageJson.devDependencies = Object.fromEntries(
-      Object.entries(packageJson.devDependencies).sort(([a], [b]) =>
-        a.localeCompare(b),
-      ),
-    );
-  }
+  // Remove dependencies
+  depsToRemove.dependencies.forEach((dep) => {
+    if (packageJson.dependencies && packageJson.dependencies[dep]) {
+      delete packageJson.dependencies[dep];
+      removedDeps.push(dep);
+    }
+  });
+
+  // Remove devDependencies
+  depsToRemove.devDependencies.forEach((dep) => {
+    if (packageJson.devDependencies && packageJson.devDependencies[dep]) {
+      delete packageJson.devDependencies[dep];
+      removedDeps.push(dep);
+    }
+  });
 
   fs.writeFileSync(
     packageJsonPath,
     JSON.stringify(packageJson, null, 2) + "\n",
   );
 
-  const addedDeps = [
-    ...Object.keys(stylingDeps.dependencies),
-    ...Object.keys(stylingDeps.devDependencies),
-  ];
-
-  if (addedDeps.length > 0) {
+  if (removedDeps.length > 0) {
     console.log(
-      chalk.green(`📦 Added styling dependencies: ${addedDeps.join(", ")}`),
+      chalk.yellow(
+        `🗑️  Removed unused dependencies: ${removedDeps.join(", ")}`,
+      ),
     );
   }
 }
