@@ -48,7 +48,14 @@ export function scaffoldProject(options, currentFileUrl) {
 
   console.log(chalk.cyan(`\n✏️ Scaffolding project: ${projectName}\n`));
 
-  copyDirectory(sourceDir, destinationDir, projectName, dryRun, stylingTool, verbose);
+  copyDirectory(
+    sourceDir,
+    destinationDir,
+    projectName,
+    dryRun,
+    stylingTool,
+    verbose,
+  );
 
   if (!dryRun) {
     ensurePackageJson(destinationDir, sourceDir);

@@ -184,7 +184,12 @@ export function copyDirectory(
  * @param {boolean} dryRun - Whether to perform a dry run
  * @param {boolean} verbose - Whether to show verbose logging
  */
-export function replacePlaceholders(directory, replacements, dryRun = false, verbose = false) {
+export function replacePlaceholders(
+  directory,
+  replacements,
+  dryRun = false,
+  verbose = false,
+) {
   if (dryRun) {
     console.log(
       chalk.gray(`[DRY RUN] Would replace placeholders in: ${directory}`),
