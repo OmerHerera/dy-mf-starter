@@ -16,7 +16,10 @@
     "start:quick": "node src/starter.js --skip-install --skip-dev",
     "start:no-install": "node src/starter.js --skip-install",
     "start:no-dev": "node src/starter.js --skip-dev",
-    "help": "node src/starter.js --help"
+    "help": "node src/starter.js --help",
+    "test": "node --test test/**/*.test.js",
+    "test:watch": "node --test --watch test/**/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage test/**/*.test.js"
   },
   "keywords": [
     "scaffold",
