@@ -163,80 +163,80 @@ APP_TYPE_SCRIPTS = {
 
 ```bash
 ┌─────────────────────────────────────────────────────────────────┐
-│                         USER RUNS SCRIPT                         │
-│                     node src/starter.js                          │
+│                         USER RUNS SCRIPT                        │
+│                     node src/starter.js                         │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  1. PARSE CLI ARGUMENTS (cli.js)                                 │
-│     • --dry-run, --skip-install, --skip-dev, --help              │
-│     • Project name from positional argument                      │
+│  1. PARSE CLI ARGUMENTS (cli.js)                                │
+│     • --dry-run, --skip-install, --skip-dev, --help             │
+│     • Project name from positional argument                     │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  2. COLLECT USER INPUT (prompts.js)                              │
-│     • Project name (if not provided via CLI)                     │
-│     • App type: MFE with Shell / MFE Standalone                  │
-│     • Styling tool: CSS / SCSS / styled-components / Tailwind    │
-│     • Run npm install? (y/n)                                     │
-│     • Start dev server? (y/n)                                    │
+│  2. COLLECT USER INPUT (prompts.js)                             │
+│     • Project name (if not provided via CLI)                    │
+│     • App type: MFE with Shell / MFE Standalone                 │
+│     • Styling tool: CSS / SCSS / styled-components / Tailwind   │
+│     • Run npm install? (y/n)                                    │
+│     • Start dev server? (y/n)                                   │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  3. DISPLAY SUMMARY & CONFIRM (summary.js)                       │
-│     • Show all selected options                                  │
-│     • List actions to be performed                               │
-│     • User confirms: Proceed? [y/n]                              │
+│  3. DISPLAY SUMMARY & CONFIRM (summary.js)                      │
+│     • Show all selected options                                 │
+│     • List actions to be performed                              │
+│     • User confirms: Proceed? [y/n]                             │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
-┌─────────────────────────────────────────────────────────────────┐
+┌──────────────────────────────────────────────────────────────────┐
 │  4. COPY TEMPLATE FILES (fileUtils.js → copyDirectory)           │
 │     • Copy templates/ → {projectName}/                           │
 │     • Rename "projectName" folder → actual project name          │
 │     • Skip node_modules                                          │
 │     • Skip non-selected MockComponent folders                    │
 │     • Skip tailwind.config.js & postcss.config.js if not Tailwind│
+└──────────────────────────────────────────────────────────────────┘
+                                │
+                                ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  5. REMOVE UNUSED DEPENDENCIES (fileUtils.js)                   │
+│     • Read package.json                                         │
+│     • Remove styling deps not matching user choice              │
+│     • Write updated package.json                                │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  5. REMOVE UNUSED DEPENDENCIES (fileUtils.js)                    │
-│     • Read package.json                                          │
-│     • Remove styling deps not matching user choice               │
-│     • Write updated package.json                                 │
+│  6. REPLACE PLACEHOLDERS (fileUtils.js → replacePlaceholders)   │
+│     • {{projectName}} → actual project name                     │
+│     • {{componentImport}} → correct import for styling choice   │
+│     • {{componentUsage}} → correct JSX for styling choice       │
+│     • {{mainScript}} → correct script tag for app type          │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  6. REPLACE PLACEHOLDERS (fileUtils.js → replacePlaceholders)    │
-│     • {{projectName}} → actual project name                      │
-│     • {{componentImport}} → correct import for styling choice    │
-│     • {{componentUsage}} → correct JSX for styling choice        │
-│     • {{mainScript}} → correct script tag for app type           │
+│  7. OPTIONAL: RUN NPM INSTALL (scaffold.js)                     │
+│     • Execute: npm install in destination directory             │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  7. OPTIONAL: RUN NPM INSTALL (scaffold.js)                      │
-│     • Execute: npm install in destination directory              │
+│  8. OPTIONAL: START DEV SERVER (scaffold.js)                    │
+│     • Execute: npm run dev                                      │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  8. OPTIONAL: START DEV SERVER (scaffold.js)                     │
-│     • Execute: npm run dev                                       │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│  9. PRINT NEXT STEPS (summary.js)                                │
-│     • cd {projectName}                                           │
-│     • npm install (if skipped)                                   │
-│     • npm run dev                                                │
+│  9. PRINT NEXT STEPS (summary.js)                               │
+│     • cd {projectName}                                          │
+│     • npm install (if skipped)                                  │
+│     • npm run dev                                               │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
